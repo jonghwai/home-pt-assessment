@@ -1,0 +1,1442 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14263d">
+<title>HOME PT ASSESSMENT</title>
+<style>
+:root {
+  --navy:#14263d;
+  --blue:#2477ce;
+  --bg:#f3f6fa;
+  --line:#dce3ec;
+  --red:#ed2929;
+  --green:#219b72;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:#1d2c40;
+  font-family:Arial,"Apple SD Gothic Neo",sans-serif;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:23px 18px;
+}
+header small {
+  color:#b9cce0;
+  letter-spacing:2px;
+}
+header h1 {
+  font-size:23px;
+  margin:9px 0 5px;
+}
+header p {
+  font-size:12px;
+  color:#bdcddd;
+  margin:0;
+}
+main {
+  max-width:900px;
+  margin:auto;
+  padding:15px;
+}
+nav {
+  display:flex;
+  gap:5px;
+  overflow-x:auto;
+  background:white;
+  padding:8px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+nav button {
+  flex:1;
+  min-width:85px;
+  border:0;
+  background:white;
+  padding:12px 7px;
+  border-radius:8px;
+  color:#607086;
+  font-weight:bold;
+}
+nav button.active {
+  background:var(--navy);
+  color:white;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:16px;
+  margin-bottom:13px;
+}
+h2 {
+  font-size:17px;
+  margin:0 0 14px;
+}
+h3 {
+  font-size:14px;
+  margin:13px 0 8px;
+}
+label {
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin:10px 0 5px;
+}
+input,select,textarea {
+  width:100%;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:14px;
+  background:white;
+  color:#1d2c40;
+}
+textarea {resize:vertical}
+button {cursor:pointer}
+.btn {
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 14px;
+  font-weight:bold;
+  font-size:13px;
+}
+.gray {
+  background:#edf1f6;
+  color:#24364d;
+  border:1px solid var(--line);
+}
+.danger {
+  background:#fff0f0;
+  color:#ba2828;
+  border:1px solid #f2cccc;
+}
+.row {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.row > * {
+  flex:1;
+  min-width:0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:13px;
+}
+.stat {
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+}
+.stat b {
+  display:block;
+  font-size:22px;
+  margin-top:5px;
+}
+.muted {
+  color:#77869a;
+  font-size:12px;
+}
+.hidden {display:none!important}
+canvas {
+  display:block;
+  width:100%;
+  height:auto;
+  background:#e8edf3;
+  border-radius:8px;
+  touch-action:none;
+}
+.photo-label {
+  display:block;
+  background:#edf3fa;
+  padding:13px;
+  text-align:center;
+  border-radius:8px;
+  color:#245b94;
+  font-size:13px;
+  font-weight:bold;
+}
+.marker-row {
+  display:grid;
+  grid-template-columns:1fr 1.5fr auto;
+  gap:7px;
+  align-items:center;
+  margin:8px 0;
+}
+.marker-row select {
+  padding:9px;
+  font-size:12px;
+}
+.metric {
+  padding:13px;
+  background:#f1f5fa;
+  border-radius:9px;
+}
+.metric b {
+  font-size:20px;
+  display:block;
+  margin-top:5px;
+}
+.tabpage {display:none}
+.tabpage.active {display:block}
+hr {
+  border:0;
+  border-top:1px solid var(--line);
+  margin:14px 0;
+}
+footer {
+  text-align:center;
+  color:#8996a7;
+  font-size:11px;
+  padding:20px;
+}
+@media(max-width:480px) {
+  main {padding:10px}
+  .card {padding:12px}
+  .grid {gap:7px}
+  .marker-row {grid-template-columns:.8fr 1.5fr auto}
+}
+@media print {
+  body {background:white}
+  header,nav,.no-print,footer {display:none!important}
+  main {padding:0}
+  .tabpage {display:none!important}
+  #history {display:block!important}
+  #report {display:block!important}
+  .card {border:0}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <small>HOME VISIT · PHYSICAL THERAPY</small>
+  <h1>HOME PT ASSESSMENT</h1>
+  <p>Posture Analysis & Patient Management · V3</p>
+</header>
+
+<main>
+
+<div class="stats">
+  <div class="stat">
+    <span class="muted">등록 환자</span>
+    <b id="pc">0</b>
+  </div>
+  <div class="stat">
+    <span class="muted">평가 기록</span>
+    <b id="rc">0</b>
+  </div>
+  <div class="stat">
+    <span class="muted">분석 마커</span>
+    <b id="mc">0</b>
+  </div>
+</div>
+
+<nav class="no-print">
+  <button class="active" data-tab="patients">환자 관리</button>
+  <button data-tab="analysis">사진 분석</button>
+  <button data-tab="history">평가 기록</button>
+</nav>
+
+<!-- 환자 관리 -->
+<section id="patients" class="tabpage active">
+  <div class="card">
+    <h2>신규 환자 등록</h2>
+
+    <div class="grid">
+      <div>
+        <label>환자 이름 *</label>
+        <input id="pname" placeholder="이름 입력">
+      </div>
+      <div>
+        <label>연령</label>
+        <input id="page" type="number" placeholder="나이">
+      </div>
+      <div>
+        <label>성별</label>
+        <select id="psex">
+          <option>선택 안 함</option>
+          <option>남성</option>
+          <option>여성</option>
+        </select>
+      </div>
+      <div>
+        <label>연락처</label>
+        <input id="pphone" placeholder="선택 입력">
+      </div>
+    </div>
+
+    <label>주요 불편사항</label>
+    <textarea id="pnote" rows="3"></textarea>
+
+    <button class="btn" id="addPatient"
+      style="width:100%;margin-top:12px">
+      환자 등록
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>환자 목록</h2>
+    <div id="patientList" class="muted">
+      등록된 환자가 없습니다.
+    </div>
+  </div>
+</section>
+
+<!-- 사진 분석 -->
+<section id="analysis" class="tabpage">
+
+  <div class="card">
+    <h2>평가 대상</h2>
+
+    <label>환자 선택</label>
+    <select id="target">
+      <option value="">환자 선택</option>
+    </select>
+
+    <label>평가 날짜</label>
+    <input type="date" id="date">
+  </div>
+
+  <div class="card">
+    <h2>01. 체형 사진 촬영</h2>
+
+    <div class="row">
+      <button class="btn" data-view="정면">정면</button>
+      <button class="btn gray" data-view="후면">후면</button>
+      <button class="btn gray" data-view="좌측면">좌측</button>
+      <button class="btn gray" data-view="우측면">우측</button>
+    </div>
+
+    <label class="photo-label" style="margin-top:14px">
+      사진 촬영 또는 업로드
+      <input
+        type="file"
+        id="photo"
+        accept="image/*"
+        capture="environment"
+        style="display:none">
+    </label>
+
+    <p class="muted">
+      전신이 모두 나오도록 촬영하고 카메라 거리와 높이를 일정하게 유지하세요.
+    </p>
+
+    <canvas id="canvas" width="600" height="800"></canvas>
+
+    <div id="status" class="muted" style="margin-top:10px">
+      사진을 업로드해주세요.
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+      <button class="btn" id="detect">
+        빨간색 스티커 자동 인식
+      </button>
+      <button class="btn gray" id="manual">
+        직접 마커 추가
+      </button>
+      <button class="btn gray" id="clear">
+        마커 초기화
+      </button>
+      <button class="btn gray" id="lines">
+        정렬선 표시 / 숨김
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>02. 해부학적 마커 분류</h2>
+    <p class="muted">
+      인식한 빨간색 스티커를 좌우 어깨, 골반, 무릎, 발목에 지정하세요.
+      자동 분류 후보는 반드시 치료사가 확인해야 합니다.
+    </p>
+    <div id="markerList" class="muted">
+      인식된 마커가 없습니다.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>03. 체형 정렬 분석</h2>
+    <p class="muted">
+      사진 평면을 기준으로 좌우 위치와 기울기를 계산합니다.
+    </p>
+
+    <div class="grid">
+      <div class="metric">
+        <span class="muted">어깨 기울기</span>
+        <b id="shoulderResult">-</b>
+      </div>
+      <div class="metric">
+        <span class="muted">골반 기울기</span>
+        <b id="pelvisResult">-</b>
+      </div>
+      <div class="metric">
+        <span class="muted">무릎 높이 차이</span>
+        <b id="kneeResult">-</b>
+      </div>
+      <div class="metric">
+        <span class="muted">발목 높이 차이</span>
+        <b id="ankleResult">-</b>
+      </div>
+    </div>
+
+    <div class="metric" style="margin-top:10px">
+      <span class="muted">신체 중심 편차</span>
+      <b id="centerResult">-</b>
+    </div>
+
+    <button class="btn" id="calculate"
+      style="width:100%;margin-top:12px">
+      정렬선 및 측정 계산
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>04. 추가 임상 평가</h2>
+
+    <div class="grid">
+      <div>
+        <label>머리 전방 이동 (°)</label>
+        <input id="head" type="number" step="0.1">
+      </div>
+      <div>
+        <label>무릎 정렬 평가 (°)</label>
+        <input id="knee" type="number" step="0.1">
+      </div>
+    </div>
+
+    <label>관찰 소견</label>
+    <textarea id="findings" rows="3"></textarea>
+
+    <label>ROM / 기능평가</label>
+    <textarea id="rom" rows="3"></textarea>
+
+    <label>치료 계획</label>
+    <textarea id="treatment" rows="3"></textarea>
+
+    <button class="btn" id="save"
+      style="width:100%;margin-top:12px">
+      평가 저장
+    </button>
+  </div>
+</section>
+
+<!-- 평가 기록 -->
+<section id="history" class="tabpage">
+  <div class="card">
+    <h2>환자별 평가 기록</h2>
+
+    <label>환자 선택</label>
+    <select id="historyTarget">
+      <option value="">환자 선택</option>
+    </select>
+
+    <div id="historyList" style="margin-top:12px">
+    </div>
+  </div>
+
+  <div class="card hidden" id="report">
+    <div id="reportContent"></div>
+
+    <button class="btn no-print" id="pdf"
+      style="width:100%;margin-top:15px">
+      PDF 저장 / 인쇄
+    </button>
+  </div>
+</section>
+
+<footer>
+  HOME PT ASSESSMENT · Prototype V3<br>
+  임상 참고용 측정 도구 · 의학적 진단 대체 불가
+</footer>
+
+</main>
+
+<script>
+
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+const store = {
+  get(key) {
+    try {
+      return JSON.parse(
+        localStorage.getItem('homept_' + key) || '[]'
+      );
+    } catch(e) {
+      return [];
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(
+        'homept_' + key,
+        JSON.stringify(value)
+      );
+      return true;
+    } catch(e) {
+      alert('저장 공간이 부족합니다.');
+      return false;
+    }
+  }
+};
+
+let patients = store.get('patients');
+let records = store.get('records');
+
+let photo = null;
+let photoURL = null;
+let view = '정면';
+let markers = [];
+let roleMap = {};
+let manual = false;
+let showLines = true;
+let results = {};
+
+const canvas = $('canvas');
+const ctx = canvas.getContext('2d');
+
+const roles = [
+  '미지정',
+  '좌측 어깨',
+  '우측 어깨',
+  '좌측 골반',
+  '우측 골반',
+  '좌측 무릎',
+  '우측 무릎',
+  '좌측 발목',
+  '우측 발목'
+];
+
+const roleKeys = [
+  '',
+  'SL','SR',
+  'PL','PR',
+  'KL','KR',
+  'AL','AR'
+];
+
+function esc(value) {
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    c => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[c])
+  );
+}
+
+function saveData() {
+  const a = store.set('patients', patients);
+  const b = store.set('records', records);
+  renderStats();
+  return a && b;
+}
+
+function renderStats() {
+  $('pc').textContent = patients.length;
+  $('rc').textContent = records.length;
+
+  $('mc').textContent = records.reduce(
+    (sum, r) => sum + (r.markerCount || 0),
+    0
+  );
+}
+
+function renderPatients() {
+  $('patientList').innerHTML = patients.length
+    ? patients.map(p => `
+      <div class="row"
+        style="padding:10px 0;border-bottom:1px solid #e4eaf1">
+        <div>
+          <b>${esc(p.name)}</b>
+          <div class="muted">
+            ${esc(p.age || '-')}세 · ${esc(p.sex)}
+          </div>
+        </div>
+        <button class="btn gray" data-pick="${p.id}">
+          평가하기
+        </button>
+      </div>
+    `).join('')
+    : '등록된 환자가 없습니다.';
+
+  const options =
+    '<option value="">환자 선택</option>' +
+    patients.map(p => `
+      <option value="${p.id}">${esc(p.name)}</option>
+    `).join('');
+
+  $('target').innerHTML = options;
+  $('historyTarget').innerHTML = options;
+
+  document.querySelectorAll('[data-pick]').forEach(b => {
+    b.onclick = () => {
+      $('target').value = b.dataset.pick;
+      tab('analysis');
+    };
+  });
+
+  renderStats();
+}
+
+$('addPatient').onclick = () => {
+  const name = $('pname').value.trim();
+
+  if (!name) {
+    alert('환자 이름을 입력하세요.');
+    return;
+  }
+
+  patients.push({
+    id: 'p' + Date.now(),
+    name,
+    age: $('page').value,
+    sex: $('psex').value,
+    phone: $('pphone').value,
+    note: $('pnote').value
+  });
+
+  ['pname','page','pphone','pnote'].forEach(
+    id => $(id).value = ''
+  );
+
+  if (saveData()) {
+    renderPatients();
+    alert('환자가 등록되었습니다.');
+  }
+};
+
+function tab(id) {
+  document.querySelectorAll('.tabpage').forEach(
+    el => el.classList.toggle('active', el.id === id)
+  );
+
+  document.querySelectorAll('[data-tab]').forEach(
+    el => el.classList.toggle(
+      'active',
+      el.dataset.tab === id
+    )
+  );
+
+  if (id === 'history') renderHistory();
+}
+
+document.querySelectorAll('[data-tab]').forEach(b => {
+  b.onclick = () => tab(b.dataset.tab);
+});
+
+$('date').value = new Date().toISOString().slice(0,10);
+
+document.querySelectorAll('[data-view]').forEach(b => {
+  b.onclick = () => {
+    view = b.dataset.view;
+
+    document.querySelectorAll('[data-view]').forEach(x => {
+      x.classList.toggle('gray', x !== b);
+    });
+
+    photo = null;
+    markers = [];
+    roleMap = {};
+    results = {};
+
+    draw();
+    renderMarkers();
+
+    $('photo').value = '';
+    $('status').textContent =
+      view + ' 사진을 업로드하세요.';
+  };
+});
+
+$('photo').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('이미지 파일을 선택하세요.');
+    return;
+  }
+
+  if (file.size > 15 * 1024 * 1024) {
+    alert('사진은 15MB 이하로 선택해주세요.');
+    return;
+  }
+
+  if (photoURL) URL.revokeObjectURL(photoURL);
+
+  photoURL = URL.createObjectURL(file);
+
+  const img = new Image();
+
+  img.onload = () => {
+    photo = img;
+    markers = [];
+    roleMap = {};
+    results = {};
+
+    draw();
+    renderMarkers();
+
+    $('status').textContent =
+      '사진 준비 완료 · 자동 인식을 실행하세요.';
+  };
+
+  img.onerror = () => {
+    alert('사진을 불러올 수 없습니다.');
+  };
+
+  img.src = photoURL;
+};
+
+function draw() {
+  if (!photo) {
+    canvas.width = 600;
+    canvas.height = 800;
+
+    ctx.fillStyle = '#e8edf3';
+    ctx.fillRect(0,0,600,800);
+
+    ctx.fillStyle = '#68788a';
+    ctx.font = '20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('사진을 업로드하세요',300,400);
+    return;
+  }
+
+  const scale = Math.min(
+    600 / photo.width,
+    800 / photo.height
+  );
+
+  const w = Math.round(photo.width * scale);
+  const h = Math.round(photo.height * scale);
+
+  canvas.width = w;
+  canvas.height = h;
+
+  ctx.drawImage(photo,0,0,w,h);
+
+  if (showLines) drawAlignment();
+
+  markers.forEach((m,i) => {
+    const x = m.x * canvas.width;
+    const y = m.y * canvas.height;
+
+    ctx.beginPath();
+    ctx.arc(x,y,9,0,Math.PI*2);
+
+    ctx.fillStyle = 'rgba(255,0,0,.25)';
+    ctx.fill();
+
+    ctx.strokeStyle = '#f21';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px Arial';
+    ctx.fillText(i+1,x+11,y-9);
+  });
+}
+
+// 해부학적 위치 찾기
+function getRole(key) {
+  const index = markers.findIndex(
+    (m,i) => roleMap[i] === key
+  );
+
+  return index < 0 ? null : markers[index];
+}
+
+// 두 마커 연결선
+function drawLine(a,b,color) {
+  if (!a || !b) return;
+
+  ctx.beginPath();
+
+  ctx.moveTo(
+    a.x * canvas.width,
+    a.y * canvas.height
+  );
+
+  ctx.lineTo(
+    b.x * canvas.width,
+    b.y * canvas.height
+  );
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+
+// 정렬선 표시
+function drawAlignment() {
+  drawLine(getRole('SL'),getRole('SR'),'#f0bd28');
+  drawLine(getRole('PL'),getRole('PR'),'#2196ed');
+  drawLine(getRole('KL'),getRole('KR'),'#23a477');
+  drawLine(getRole('AL'),getRole('AR'),'#a66ce0');
+
+  const points = [
+    getRole('SL'),getRole('SR'),
+    getRole('PL'),getRole('PR'),
+    getRole('KL'),getRole('KR'),
+    getRole('AL'),getRole('AR')
+  ].filter(Boolean);
+
+  if (points.length) {
+    const center = points.reduce(
+      (sum,p) => sum + p.x,0
+    ) / points.length;
+
+    ctx.beginPath();
+    ctx.moveTo(center * canvas.width,0);
+    ctx.lineTo(center * canvas.width,canvas.height);
+
+    ctx.strokeStyle = '#e04c4c';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([9,7]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
+// 빨간색 마커 자동 탐지
+function detect() {
+  if (!photo) {
+    alert('사진을 먼저 업로드하세요.');
+    return;
+  }
+
+  const temp = document.createElement('canvas');
+
+  const scale = Math.min(
+    1,
+    900 / photo.width,
+    900 / photo.height
+  );
+
+  temp.width = Math.round(photo.width * scale);
+  temp.height = Math.round(photo.height * scale);
+
+  const c = temp.getContext('2d',{
+    willReadFrequently:true
+  });
+
+  c.drawImage(photo,0,0,temp.width,temp.height);
+
+  const w = temp.width;
+  const h = temp.height;
+  const data = c.getImageData(0,0,w,h).data;
+
+  const step = 2;
+  const gw = Math.ceil(w/step);
+  const gh = Math.ceil(h/step);
+
+  const mask = new Uint8Array(gw*gh);
+  const seen = new Uint8Array(gw*gh);
+
+  for (let y=0; y<h; y+=step) {
+    for (let x=0; x<w; x+=step) {
+      const i = (y*w+x)*4;
+
+      const r = data[i];
+      const g = data[i+1];
+      const b = data[i+2];
+
+      // 빨간색 영역 후보
+      if (
+        r > 105 &&
+        r > g * 1.45 &&
+        r > b * 1.35 &&
+        g < 155 &&
+        b < 155
+      ) {
+        const gx = Math.floor(x/step);
+        const gy = Math.floor(y/step);
+
+        mask[gy*gw+gx] = 1;
+      }
+    }
+  }
+
+  const found = [];
+
+  // 연결된 빨간색 영역 찾기
+  for (let i=0; i<mask.length; i++) {
+    if (!mask[i] || seen[i]) continue;
+
+    const stack = [i];
+    seen[i] = 1;
+
+    let area = 0;
+    let sx = 0;
+    let sy = 0;
+
+    let minx = gw;
+    let miny = gh;
+    let maxx = 0;
+    let maxy = 0;
+
+    while (stack.length) {
+      const v = stack.pop();
+
+      const x = v % gw;
+      const y = Math.floor(v/gw);
+
+      area++;
+      sx += x;
+      sy += y;
+
+      minx = Math.min(minx,x);
+      miny = Math.min(miny,y);
+      maxx = Math.max(maxx,x);
+      maxy = Math.max(maxy,y);
+
+      for (
+        let yy=Math.max(0,y-1);
+        yy<=Math.min(gh-1,y+1);
+        yy++
+      ) {
+        for (
+          let xx=Math.max(0,x-1);
+          xx<=Math.min(gw-1,x+1);
+          xx++
+        ) {
+          const ni = yy*gw+xx;
+
+          if (mask[ni] && !seen[ni]) {
+            seen[ni] = 1;
+            stack.push(ni);
+          }
+        }
+      }
+    }
+
+    const bw = maxx-minx+1;
+    const bh = maxy-miny+1;
+    const ratio = bw/bh;
+
+    if (
+      area >= 5 &&
+      area < Math.max(1200,gw*gh*.02) &&
+      ratio > .45 &&
+      ratio < 2.2 &&
+      bw < gw*.15 &&
+      bh < gh*.15
+    ) {
+      found.push({
+        x:(sx/area*step)/w,
+        y:(sy/area*step)/h,
+        area
+      });
+    }
+  }
+
+  // 큰 영역 우선
+  found.sort((a,b)=>b.area-a.area);
+
+  markers = found.slice(0,40);
+  roleMap = {};
+
+  suggestRoles();
+  renderMarkers();
+  draw();
+
+  $('status').textContent =
+    markers.length + '개 마커 후보 인식 완료. 위치를 확인하세요.';
+}
+
+// 자동 분류 후보 제시
+function suggestRoles() {
+  const sorted = markers.map((m,i)=>({
+    ...m,
+    index:i
+  })).sort((a,b)=>a.y-b.y);
+
+  if (sorted.length < 8) return;
+
+  const groups = [[],[],[],[]];
+
+  sorted.forEach((m,i)=>{
+    const group = Math.min(
+      3,
+      Math.floor(i / Math.max(1,sorted.length/4))
+    );
+
+    groups[group].push(m);
+  });
+
+  const keys = [
+    ['SL','SR'],
+    ['PL','PR'],
+    ['KL','KR'],
+    ['AL','AR']
+  ];
+
+  groups.forEach((group,j)=>{
+    if (group.length < 2) return;
+
+    group.sort((a,b)=>a.x-b.x);
+
+    roleMap[group[0].index] = keys[j][0];
+    roleMap[group[group.length-1].index] = keys[j][1];
+  });
+}
+
+// 마커 목록 표시
+function renderMarkers() {
+  if (!markers.length) {
+    $('markerList').textContent =
+      '인식된 마커가 없습니다.';
+    return;
+  }
+
+  $('markerList').innerHTML = markers.map((m,i)=>`
+    <div class="marker-row">
+      <span style="font-size:12px">🔴 마커 ${i+1}</span>
+
+      <select data-role="${i}">
+        ${roles.map((r,j)=>`
+          <option value="${roleKeys[j]}"
+            ${roleMap[i]===roleKeys[j]?'selected':''}>
+            ${r}
+          </option>
+        `).join('')}
+      </select>
+
+      <button class="btn danger" data-delete="${i}">
+        삭제
+      </button>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('[data-role]').forEach(s=>{
+    s.onchange = ()=>{
+      const i = Number(s.dataset.role);
+
+      if (s.value) {
+        roleMap[i] = s.value;
+      } else {
+        delete roleMap[i];
+      }
+
+      results = {};
+      draw();
+    };
+  });
+
+  document.querySelectorAll('[data-delete]').forEach(b=>{
+    b.onclick = ()=>{
+      const index = Number(b.dataset.delete);
+
+      markers.splice(index,1);
+
+      const next = {};
+
+      Object.keys(roleMap).forEach(k=>{
+        const n = Number(k);
+
+        if (n < index) next[n] = roleMap[n];
+        if (n > index) next[n-1] = roleMap[n];
+      });
+
+      roleMap = next;
+      results = {};
+
+      renderMarkers();
+      draw();
+    };
+  });
+}
+
+// 버튼 연결
+$('detect').onclick = detect;
+
+$('manual').onclick = ()=>{
+  if (!photo) {
+    alert('사진을 먼저 업로드하세요.');
+    return;
+  }
+
+  manual = !manual;
+
+  $('manual').textContent =
+    manual ? '직접 추가 종료' : '직접 마커 추가';
+
+  $('status').textContent = manual
+    ? '사진을 터치하여 마커를 추가하세요.'
+    : '수동 추가 모드 종료';
+};
+
+$('clear').onclick = ()=>{
+  markers = [];
+  roleMap = {};
+  results = {};
+
+  renderMarkers();
+  draw();
+};
+
+$('lines').onclick = ()=>{
+  showLines = !showLines;
+  draw();
+};
+
+// 마커 선택 및 이동
+let moving = -1;
+
+canvas.addEventListener('pointerdown',e=>{
+  if (!photo) return;
+
+  const rect = canvas.getBoundingClientRect();
+
+  const x = (e.clientX-rect.left)/rect.width;
+  const y = (e.clientY-rect.top)/rect.height;
+
+  if (manual) {
+    markers.push({
+      x:Math.max(0,Math.min(1,x)),
+      y:Math.max(0,Math.min(1,y))
+    });
+
+    renderMarkers();
+    draw();
+    return;
+  }
+
+  let nearest = -1;
+  let distance = .035;
+
+  markers.forEach((m,i)=>{
+    const d = Math.hypot(m.x-x,m.y-y);
+
+    if (d < distance) {
+      distance = d;
+      nearest = i;
+    }
+  });
+
+  if (nearest >= 0) {
+    moving = nearest;
+    canvas.setPointerCapture(e.pointerId);
+  }
+});
+
+canvas.addEventListener('pointerup',e=>{
+  if (moving < 0) return;
+
+  const rect = canvas.getBoundingClientRect();
+
+  markers[moving].x = Math.max(
+    0,Math.min(1,(e.clientX-rect.left)/rect.width)
+  );
+
+  markers[moving].y = Math.max(
+    0,Math.min(1,(e.clientY-rect.top)/rect.height)
+  );
+
+  moving = -1;
+  results = {};
+
+  renderMarkers();
+  draw();
+});
+
+canvas.addEventListener('pointercancel',()=>{
+  moving = -1;
+});
+
+// 각도 계산
+function angle(a,b) {
+  return Math.atan2(
+    b.y-a.y,
+    b.x-a.x
+  ) * 180 / Math.PI;
+}
+
+// 좌우 높이 차이 계산
+function heightDiff(a,b) {
+  return ((b.y-a.y)*canvas.height).toFixed(1);
+}
+
+// 두 마커 측정
+function calcPair(a,b) {
+  if (!a || !b) return null;
+
+  return {
+    angle:angle(a,b),
+    height:heightDiff(a,b),
+    distance:Math.hypot(
+      (b.x-a.x)*canvas.width,
+      (b.y-a.y)*canvas.height
+    )
+  };
+}
+
+// 체형 분석 실행
+$('calculate').onclick = ()=>{
+  if (!photo) {
+    alert('사진을 먼저 업로드하세요.');
+    return;
+  }
+
+  results = {
+    shoulder:calcPair(getRole('SL'),getRole('SR')),
+    pelvis:calcPair(getRole('PL'),getRole('PR')),
+    knee:calcPair(getRole('KL'),getRole('KR')),
+    ankle:calcPair(getRole('AL'),getRole('AR'))
+  };
+
+  $('shoulderResult').textContent =
+    results.shoulder
+      ? results.shoulder.angle.toFixed(2)+'°'
+      : '미지정';
+
+  $('pelvisResult').textContent =
+    results.pelvis
+      ? results.pelvis.angle.toFixed(2)+'°'
+      : '미지정';
+
+  $('kneeResult').textContent =
+    results.knee
+      ? Math.abs(Number(results.knee.height))+' px'
+      : '미지정';
+
+  $('ankleResult').textContent =
+    results.ankle
+      ? Math.abs(Number(results.ankle.height))+' px'
+      : '미지정';
+
+  const points = [
+    getRole('SL'),getRole('SR'),
+    getRole('PL'),getRole('PR'),
+    getRole('KL'),getRole('KR'),
+    getRole('AL'),getRole('AR')
+  ].filter(Boolean);
+
+  $('centerResult').textContent =
+    points.length
+      ? (
+        (
+          points.reduce((sum,p)=>sum+p.x,0)/points.length
+          - .5
+        )*100
+      ).toFixed(2)+'%'
+      : '미지정';
+
+  draw();
+
+  alert('측정이 완료되었습니다. 마커 위치와 측정값을 확인하세요.');
+};
+
+// 평가 저장
+$('save').onclick = ()=>{
+  const pid = $('target').value;
+
+  if (!pid) {
+    alert('평가할 환자를 선택하세요.');
+    return;
+  }
+
+  if (!photo) {
+    alert('평가 사진을 먼저 업로드하세요.');
+    return;
+  }
+
+  if (!confirm('현재 평가를 저장할까요?')) return;
+
+  const record = {
+    id:'r'+Date.now(),
+    pid,
+    date:$('date').value,
+    view,
+    markerCount:markers.length,
+    roles:{...roleMap},
+    markers:markers.map(m=>({
+      x:m.x,
+      y:m.y
+    })),
+    results:JSON.parse(JSON.stringify(results)),
+    head:$('head').value,
+    knee:$('knee').value,
+    findings:$('findings').value,
+    rom:$('rom').value,
+    treatment:$('treatment').value
+  };
+
+  records.push(record);
+
+  if (!saveData()) {
+    records.pop();
+    return;
+  }
+
+  alert('평가가 저장되었습니다.');
+
+  $('historyTarget').value = pid;
+  tab('history');
+  renderHistory();
+};
+
+// 환자별 평가 기록
+function renderHistory() {
+  const pid = $('historyTarget').value;
+
+  const arr = records
+    .filter(r=>r.pid===pid)
+    .sort((a,b)=>b.date.localeCompare(a.date));
+
+  if (!pid) {
+    $('historyList').innerHTML =
+      '<p class="muted">환자를 선택하세요.</p>';
+    return;
+  }
+
+  $('historyList').innerHTML = arr.length
+    ? arr.map(r=>`
+      <div class="card">
+        <b>${esc(r.date)} · ${esc(r.view)}</b>
+
+        <p class="muted">
+          마커 ${r.markerCount}개
+        </p>
+
+        <p class="muted">
+          어깨:
+          ${r.results.shoulder
+            ? r.results.shoulder.angle.toFixed(2)+'°'
+            : '-'}
+          · 골반:
+          ${r.results.pelvis
+            ? r.results.pelvis.angle.toFixed(2)+'°'
+            : '-'}
+        </p>
+
+        <button class="btn gray" data-report="${r.id}">
+          보고서 보기
+        </button>
+      </div>
+    `).join('')
+    : '<p class="muted">평가 기록이 없습니다.</p>';
+
+  document.querySelectorAll('[data-report]').forEach(b=>{
+    b.onclick = ()=>report(b.dataset.report);
+  });
+}
+
+$('historyTarget').onchange = renderHistory;
+
+// PDF 보고서 생성
+function report(id) {
+  const r = records.find(x=>x.id===id);
+
+  if (!r) return;
+
+  const p = patients.find(x=>x.id===r.pid);
+
+  if (!p) return;
+
+  const line = (name,value)=>`
+    <p>
+      ${name}:
+      ${
+        value
+          ? value.angle.toFixed(2)+'° / 높이 차이 '+value.height+' px'
+          : '미측정'
+      }
+    </p>
+  `;
+
+  $('report').classList.remove('hidden');
+
+  $('reportContent').innerHTML = `
+    <h2>HOME PT ASSESSMENT</h2>
+    <h3>체형 평가 보고서</h3>
+
+    <hr>
+
+    <b>환자 정보</b>
+    <p>이름: ${esc(p.name)}</p>
+    <p>연령: ${esc(p.age || '-')}세</p>
+    <p>성별: ${esc(p.sex)}</p>
+
+    <hr>
+
+    <b>평가 정보</b>
+    <p>평가 날짜: ${esc(r.date)}</p>
+    <p>촬영 방향: ${esc(r.view)}</p>
+    <p>분석 마커: ${r.markerCount}개</p>
+
+    <hr>
+
+    <b>사진상 정렬 분석</b>
+
+    ${line('어깨',r.results.shoulder)}
+    ${line('골반',r.results.pelvis)}
+    ${line('무릎',r.results.knee)}
+    ${line('발목',r.results.ankle)}
+
+    <hr>
+
+    <b>추가 임상 평가</b>
+    <p>머리 전방 이동: ${esc(r.head || '-')}°</p>
+    <p>무릎 정렬 평가: ${esc(r.knee || '-')}°</p>
+
+    <hr>
+
+    <b>관찰 소견</b>
+    <p>${esc(r.findings || '-')}</p>
+
+    <b>ROM / 기능평가</b>
+    <p>${esc(r.rom || '-')}</p>
+
+    <b>치료 계획</b>
+    <p>${esc(r.treatment || '-')}</p>
+
+    <hr>
+
+    <small>
+      본 보고서는 사진 평면 기반 참고 측정 결과입니다.
+      실제 임상적 진단을 대체하지 않습니다.
+    </small>
+  `;
+
+  $('report').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+// PDF 출력
+$('pdf').onclick = ()=>{
+  window.print();
+};
+
+// 초기 실행
+renderPatients();
+renderStats();
+</script>
+
+</body>
+</html>
